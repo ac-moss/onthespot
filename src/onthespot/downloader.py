@@ -165,6 +165,8 @@ class DownloadWorker(QObject):
                     self.readd_item_to_download_queue(item)
                     continue
 
+                
+
                 temp_file_path = ''
                 file_path = ''
                 if item_service != 'generic':

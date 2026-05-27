@@ -1,5 +1,22 @@
 @echo off
 
+:: -----------------------------
+:: Resolve Python command - Windows 11/10 Support
+:: -----------------------------
+where py >nul 2>nul
+if %ERRORLEVEL% == 0 (
+    set PY_CMD=py
+) else (
+    where python >nul 2>nul
+    if %ERRORLEVEL% == 0 (
+        set PY_CMD=python
+    ) else (
+        echo Python is not installed or not in PATH.
+        exit /b 1
+    )
+)
+
+
 set FOLDER_NAME=%cd%
 for %%F in ("%cd%") do set FOLDER_NAME=%%~nxF
 if /i "%FOLDER_NAME%"=="scripts" (
@@ -15,7 +32,7 @@ del /F /Q /A dist\onthespot_win_executable.exe
 
 
 echo =^> Creating virtual environment...
-python -m venv venvwin
+py -m venv venvwin
 
 
 echo =^> Activating virtual environment...
@@ -23,7 +40,7 @@ call venvwin\Scripts\activate.bat
 
 
 echo =^> Installing dependencies via pip...
-python -m pip install --upgrade pip wheel pyinstaller
+py -m pip install --upgrade pip wheel pyinstaller
 pip install -r requirements.txt
 
 
